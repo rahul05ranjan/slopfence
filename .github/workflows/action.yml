@@ -23,7 +23,7 @@ jobs:
         shell: bash
     steps:
       # The action lives in a subfolder; the workspace root becomes the fixture project.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: slopfence-src
           persist-credentials: false
@@ -149,7 +149,7 @@ jobs:
           grep -q '"SLOP030"' one.json || { echo "::error::expected duplicate functions in the report"; exit 1; }
 
       # Only for the checker below; the action steps above use the runner's own Python.
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.13"
 
@@ -220,7 +220,7 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
 
@@ -270,7 +270,7 @@ jobs:
 
       - name: Upload to code scanning
         id: upload
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
         with:
           sarif_file: slopfence.sarif
           category: slopfence-action-test
