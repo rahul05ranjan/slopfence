@@ -1378,7 +1378,7 @@ class PackageChecker:
         ]
 
     def build_system_files(self, only_paths: set[str] | None = None) -> list[str]:
-        """The checked files where only the ``[build-system] requires were held back
+        """The checked files where only the ``[build-system] requires`` were held back
         by a private index in another project file; the other dependencies of such
         a file were looked up (see ``Dependency.inherits_index``).
 
